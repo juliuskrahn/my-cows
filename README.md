@@ -33,7 +33,7 @@ The reference is a visual mockup. Its exact object locations, counts, encounter 
 ## 2. Daily player journey
 
 1. Open a landing screen for **My Cows!**.
-2. On the first visit only, show a brief tutorial message with icons explaining cows, churches, graveyards, barns and adjustable speed. Dismiss it to play; no lengthy tutorial level.
+2. On the first visit only, show a brief illustrated guide to cows, churches, graveyards, barns and speed. Keep “Let’s go!” visible and tappable at all times, including on short screens, in landscape and with enlarged text. Let the instructions scroll independently when needed. Apply the same layout to “Back to drives” when opening Help.
 3. Display today's three drives in sequence, with the current daily total always visible.
 4. Only the next unfinished drive is available for an official score. Completed drives stay available for practice. The next level unlocks after completing the previous one.
 5. On completion, return to the daily overview, showing the newly achieved drive score and accumulated daily score. The user can then start the next drive.

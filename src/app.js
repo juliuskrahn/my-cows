@@ -44,14 +44,15 @@
   function tutorial(date) {
     const rules=[
       ['cow','Count before you tap','Tap the herd, then pick its size. Skip sheep and goats.'],
-      ['church','Marry your cows','Tap a church to double your active cows.'],
+      ['church','Marry your cows','Tap a church. Active cows double.'],
       ['graveyard','Spot every graveyard','Miss one and you lose all active cows.'],
       ['barn','Save half in a barn','Tap the white X barn. Banked cows stay safe.'],
       ['car','Choose your speed','Go slow for more time to count or fast to reach more herds.']
     ];
-    cover(masthead()+'<div class="guide"><div class="guideTop"><h2>How to play</h2>'+Art.icon('cup')+' Daily total <b>'+Daily.sum(date)+'</b></div>'+
+    cover('<div class="tutorial"><header>'+masthead()+'</header>'+
+      '<div class="guide" tabindex="0" role="region" aria-label="How to play"><div class="guideTop"><h2>How to play</h2>'+Art.icon('cup')+' Daily total <b>'+Daily.sum(date)+'</b></div>'+
       rules.map(([sprite,title,body])=>'<div class="rule">'+Art.picture(sprite)+'<div><strong>'+title+'</strong>'+body+'</div></div>').join('')+
-      '<button class="primary" id="dismiss">'+(Daily.seen?'Back to drives':'Let’s go!')+'</button></div>');
+      '</div><footer><button class="primary" id="dismiss">'+(Daily.seen?'Back to drives':'Let’s go!')+'</button></footer></div>');
     $('dismiss').onclick=()=>{Daily.dismiss();overview();};
   }
   function overview(date=Daily.attempt?.date??Daily.today(),highlight=-1) {

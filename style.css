@@ -124,17 +124,44 @@ h1,h2,button,.total b,.pill,.number,.result {font-family:var(--display);font-wei
   background:#fff9e6;color:var(--ink);border:.6cqw solid;border-radius:4cqw;
   font:4.45cqw/1.65 "Trebuchet MS",Arial,sans-serif;
 }
-.guide {margin:5cqw 6cqw 0;text-align:left}
-.guideTop {display:flex;align-items:center;gap:1.4cqw;font-size:3.9cqw;margin-bottom:1.8cqw}
+/* Keep the action outside the scrolling instructions, even with large text. */
+.tutorial {
+  position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  grid-template-columns:minmax(0,1fr);
+}
+.guide {
+  padding:4cqw 6cqw 1cqw;text-align:left;overflow-y:auto;overscroll-behavior:contain;
+  overflow-wrap:anywhere;scrollbar-width:thin;
+}
+.guide:focus-visible {outline:2px solid #156692;outline-offset:-3px}
+.guideTop {display:flex;align-items:center;flex-wrap:wrap;gap:1.4cqw;font-size:3.9cqw;margin-bottom:1.8cqw}
 .guideTop h2 {font-size:6cqw;margin-right:auto;letter-spacing:-.2cqw}
 .guideTop b {font-size:5cqw}
 .rule {
-  display:flex;gap:3.7cqw;align-items:center;min-height:16.5cqw;
+  display:flex;gap:3.7cqw;align-items:center;min-height:16.5cqw;padding-block:1.15cqw;
   border-top:1px solid #d5bc8b;font-size:3.85cqw;line-height:1.14;
 }
 .rule strong {display:block;font:900 4.75cqw/1.18 var(--display);letter-spacing:-.12cqw;margin-bottom:.6cqw}
 .rule svg {width:12cqw;height:12cqw}
-.guide .primary {margin-top:3.4cqw;width:100%}
+.tutorial footer {padding:2cqw 6cqw max(4cqw,env(safe-area-inset-bottom,0px))}
+#dismiss {min-height:max(44px,13.6cqw);width:100%;padding:1cqw 2cqw;font-size:max(16px,5.7cqw)}
+@media (max-height:559px), (max-width:314px) {
+  #game:has(.tutorial) {
+    width:min(100vw,360px);height:100vh;height:100dvh;max-height:640px;
+  }
+  .tutorial .hero {height:clamp(16dvh,100dvh - 115cqw - 30px,47cqw)}
+  .tutorial .logo {font-size:14cqw;margin-top:-9cqw}
+  #game:has(.tutorial) #sound {min-width:44px;min-height:44px}
+  .guide {padding-top:3cqw}
+  .rule {font-size:max(13px,3.85cqw);min-height:14cqw;padding-block:.7cqw}
+  .rule strong {font-size:max(15px,4.75cqw)}
+}
+@media (max-height:380px) {
+  .tutorial .hero {display:none}
+  .tutorial .logo {margin:0;padding:3cqw 0;font-size:10cqw;letter-spacing:-.4cqw;transform:none}
+  .tutorial header {background:var(--ink)}
+  #game:has(.tutorial) #sound {top:1cqw}
+}
 .hero+.total {margin:6cqw auto}
 .total+h1 {font-size:8.6cqw;line-height:1.03;margin:0 auto;width:84%;letter-spacing:-.37cqw}
 .total+h1.paused {margin-top:16cqw;font-size:13cqw}

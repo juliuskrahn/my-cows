@@ -11,7 +11,13 @@ The original README is the design brief. The adjacent Alpine PNG is the visual r
 5. **Daily challenge** — lock three sequential drives, save interrupted play and final scores, show first-use help and share results. Check reloads and UTC rollover.
 6. **Playtest and polish** — test all levels, adjust visibility and pacing, check frame costs, document remaining risks.
 
-## Current iteration — Home and event sounds
+## Current iteration — small-screen tutorial
+
+- Completed. First launch and Help use a separate footer with a minimum 44 CSS pixel button height. Only the rules scroll. Short screens use smaller artwork or a compact title. Driving dimensions stay unchanged.
+- Passed `npm run test:tutorial` in Chrome with Playwright touch emulation across seven viewport sizes including 280×500 and 568×320, plus a swipe with enlarged text at 320×460. Checked screenshots and verified the player could continue into a drive.
+- Passed `npm test` and `npm run test:browser -- compact` with three completed drives and no browser warnings. Physical phone and Safari checks remain open.
+
+## Previous iteration — Home and event sounds
 
 - Completed — removed the waltz and its scheduler. Embedded CC0 Freesound previews 700378 and 480014 in assets/effects.js. The first 3.3 seconds of the church recording have 160 ms and 720 ms fades. Listened to both edited clips.
 - Completed — Home ends practice and preserves the paused official run. Resume continues from the overview.

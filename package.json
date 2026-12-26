@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "test": "node tests/engine.test.js && node tests/ui.test.js",
-    "test:browser": "node tests/browser.test.js"
+    "test:browser": "node tests/browser.test.js",
+    "test:tutorial": "node tests/tutorial.test.js"
   },
   "devDependencies": {
     "playwright-core": "1.60.0"
